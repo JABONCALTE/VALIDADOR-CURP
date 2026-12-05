@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#123b35">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+<title>Validador CURP</title>
+</head>
+<body>
+<header><div class="brand-mark">VC</div><div><strong>Validador CURP</strong><small>Prototipo de prueba · Android y iPhone</small></div><span id="dbState" class="pill warn">Base sin cargar</span></header>
+<main>
+<section class="panel">
+  <h1>Preparar jornada</h1>
+  <p class="muted">Carga el Excel de trabajo. En este prototipo los datos se procesan en el navegador y no se envían a un servidor.</p>
+  <label class="file-label" for="excelFile">Seleccionar archivo Excel (.xlsx)</label>
+  <input id="excelFile" type="file" accept=".xlsx,.xls">
+  <p id="fileInfo" class="small">No hay archivo cargado.</p>
+  <div class="two">
+    <label>Fecha de atención<select id="dateSelect" disabled><option value="">Primero carga el Excel</option></select></label>
+    <label>Sede<select id="siteSelect" disabled><option value="">Primero carga el Excel</option></select></label>
+  </div>
+  <div class="notice">La fecha y la sede se seleccionan libremente. La aplicación compara ambas contra la programación del archivo.</div>
+</section>
+
+<section class="panel">
+  <div class="section-head"><div><h2>Escáner QR</h2><p class="muted">Usa la cámara trasera del celular.</p></div><span id="cameraState" class="pill">Detenido</span></div>
+  <div class="camera-wrap"><video id="video" playsinline muted></video><div id="cameraPlaceholder">La cámara aparecerá aquí</div><div class="scan-frame"></div></div>
+  <div class="actions"><button id="startBtn" class="primary">Iniciar escáner</button><button id="stopBtn" class="secondary" disabled>Detener</button></div>
+  <p id="cameraMsg" class="small">Permite el acceso a la cámara cuando el navegador lo solicite. Se requiere HTTPS.</p>
+  <details><summary>Prueba manual (solo para desarrollo)</summary>
+    <label>Texto leído del QR<input id="manualQr" type="text" placeholder="Pega aquí el contenido completo del QR"></label>
+    <button id="manualBtn" class="secondary">Validar texto</button>
+  </details>
+</section>
+
+<section id="resultPanel" class="panel result-panel" aria-live="polite">
+  <h2>Resultado de validación</h2>
+  <div id="result" class="empty">Aún no se ha escaneado ninguna constancia.</div>
+</section>
+
+<section class="panel">
+  <h2>Resumen de jornada</h2>
+  <div class="stats">
+    <div><strong id="countTarjeta">0</strong><span>TARJETA</span></div>
+    <div><strong id="countOther">0</strong><span>Otra fecha/sede</span></div>
+    <div><strong id="countOrient">0</strong><span>ORIENTACIÓN</span></div>
+  </div>
+  <p class="small" id="totalScans">0 validaciones en esta sesión.</p>
+  <button id="resetBtn" class="secondary">Reiniciar contadores</button>
+</section>
+<section class="footnote"><strong>Importante:</strong> este prototipo no tiene todavía inicio de sesión, cuentas de operadores, sincronización entre celulares ni almacenamiento local cifrado. No lo uses para jornadas reales ni cargues información personal en un dispositivo compartido.</section>
+</main>
+<footer>Validador CURP · Prototipo técnico</footer>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+<script src="app.js"></script>
+</body></html>

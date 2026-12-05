@@ -1,0 +1,29 @@
+# Validador CURP — prototipo técnico (Android + iPhone)
+
+## Qué incluye
+- PWA adaptable a celular y escritorio.
+- Selección de fecha y sede desde el Excel.
+- Importación del archivo XLSX en el navegador.
+- Escaneo continuo usando la cámara trasera y lector QR JavaScript.
+- Extracción exclusiva del primer campo separado por `|` (CURP de 18 caracteres).
+- Clasificación TARJETA / registrada en otra fecha o sede / ORIENTACIÓN.
+- Horario y sede para registros encontrados en otra programación.
+- Contadores y sonidos distintos.
+
+## Cómo probar
+1. Descomprime la carpeta en un servidor HTTPS (no abras `index.html` directamente desde archivos).
+2. Abre la dirección desde Chrome en Android y Safari en iPhone.
+3. Autoriza el uso de la cámara.
+4. Carga el Excel de trabajo desde el selector.
+5. Elige fecha y sede y presiona Iniciar escáner.
+6. En iPhone, si deseas instalarlo, usa Compartir > Añadir a pantalla de inicio.
+
+## Límites deliberados de esta primera prueba
+- Requiere internet al menos al abrirse para cargar las librerías de Excel y QR desde CDN.
+- La base se mantiene solo en memoria durante la sesión; al recargar se debe volver a importar.
+- No incluye autenticación real, cuentas de operadores, sincronización entre teléfonos, cifrado local ni servidor.
+- No está listo para datos reales ni para operación en campo. No publicar el Excel en un hosting ni compartirlo.
+- La lectura de cámara debe probarse en dispositivos reales; los permisos y el comportamiento pueden variar según versión de iOS/Android.
+
+## Seguridad / siguiente etapa
+Antes de usar datos personales en operación, implementar backend privado, acceso individual, cifrado en tránsito y en reposo, importación administrativa segura, almacenamiento offline cifrado y control de versiones/actualización de base.
